@@ -34,9 +34,10 @@ public class CallMForm {
 	JSONObject mJsonObj = new JSONObject();
 
 	boolean conn = false;
+	MNEHelper mne = null;
 	try {
 
-	    MNEHelper mne = new MNEHelper(appServer, appPort, mneLogOnUrl);
+	    mne = new MNEHelper(appServer, appPort, mneLogOnUrl);
 	    conn = mne.logInToM3(Integer.valueOf(cono), divi, username, password);
 	    System.out.println("conn: " + conn);
 	    System.out.println(mne.getMsg());
@@ -71,6 +72,8 @@ public class CallMForm {
 
 	} catch (Exception e) {
 	    e.printStackTrace();
+	} finally {
+		logOutFromM3Quietly(mne);
 	}
 
 	return mJsonObj.toString();
@@ -82,13 +85,14 @@ public class CallMForm {
 	JSONObject mJsonObj = new JSONObject();
 
 	boolean conn;
+	MNEHelper mne = null;
 	try {
 
 	    String getUsernamePasswordM3[] = SelectData.getUserM3(cono, divi, "PUR").split(";");
 	    String getUsernameM3 = getUsernamePasswordM3[0].trim();
 	    String getPasswordM3 = getUsernamePasswordM3[1].trim();
 
-	    MNEHelper mne = new MNEHelper(appServer, appPort, mneLogOnUrl);
+	    mne = new MNEHelper(appServer, appPort, mneLogOnUrl);
 	    conn = mne.logInToM3(Integer.valueOf(cono), divi, getUsernameM3, getPasswordM3);
 
 	    if (conn == true) {
@@ -106,6 +110,8 @@ public class CallMForm {
 	    System.out.println(e);
 	    mJsonObj.put("result", "nok");
 	    mJsonObj.put("message", e);
+	} finally {
+		logOutFromM3Quietly(mne);
 	}
 
 	return mJsonObj.toString();
@@ -115,6 +121,7 @@ public class CallMForm {
     public static String callMMS100(String cono, String divi, String date, String cost, String ref1, String ref2,
 	    String ref3, String qty, String unit) {
 
+	MNEHelper mne = null;
 	try {
 
 	    String checked = "YES";
@@ -126,8 +133,7 @@ public class CallMForm {
 		String getUsernameM3 = getUsernamePasswordM3[0].trim();
 		String getPasswordM3 = getUsernamePasswordM3[1].trim();
 
-		MNEHelper mne = new MNEHelper(appServer, appPort, mneLogOnUrl);
-		mne.logInToM3(Integer.valueOf(cono), divi, getUsernameM3, getPasswordM3);
+		mne = new MNEHelper(appServer, appPort, mneLogOnUrl);
 
 		if (!mne.logInToM3(Integer.valueOf(cono), divi, getUsernameM3, getPasswordM3)) {
 		    System.out.println(" Can not login to M3 system");
@@ -332,6 +338,8 @@ public class CallMForm {
 
 	} catch (Exception ex) {
 	    Logger.getLogger(CallMForm.class.getName()).log(Level.SEVERE, null, ex);
+	} finally {
+		logOutFromM3Quietly(mne);
 	}
 
 	return null;
@@ -340,6 +348,7 @@ public class CallMForm {
     public static String callMMS100_bac20211116(String cono, String divi, String date, String cost, String ref1,
 	    String ref2, String ref3, String qty, String unit) {
 
+	MNEHelper mne = null;
 	try {
 
 	    String checked = "YES";
@@ -351,8 +360,7 @@ public class CallMForm {
 		String getUsernameM3 = getUsernamePasswordM3[0].trim();
 		String getPasswordM3 = getUsernamePasswordM3[1].trim();
 
-		MNEHelper mne = new MNEHelper(appServer, appPort, mneLogOnUrl);
-		mne.logInToM3(Integer.valueOf(cono), divi, getUsernameM3, getPasswordM3);
+		mne = new MNEHelper(appServer, appPort, mneLogOnUrl);
 
 		if (!mne.logInToM3(Integer.valueOf(cono), divi, getUsernameM3, getPasswordM3)) {
 		    System.out.println(" Can not login to M3 system");
@@ -557,6 +565,8 @@ public class CallMForm {
 
 	} catch (Exception ex) {
 	    Logger.getLogger(CallMForm.class.getName()).log(Level.SEVERE, null, ex);
+	} finally {
+		logOutFromM3Quietly(mne);
 	}
 
 	return null;
@@ -566,6 +576,7 @@ public class CallMForm {
 	    String ordertype, String delidate, String round, String pricelist, String status, String discountmodel,
 	    String updatestatus, String pono, String carplate, String remark, String userid) {
 
+	MNEHelper mne = null;
 	try {
 
 	    JSONObject mJsonObj = new JSONObject();
@@ -573,8 +584,7 @@ public class CallMForm {
 	    String getUsernameM3 = getUsernamePasswordM3[0].trim();
 	    String getPasswordM3 = getUsernamePasswordM3[1].trim();
 
-	    MNEHelper mne = new MNEHelper(appServer, appPort, mneLogOnUrl);
-	    mne.logInToM3(Integer.valueOf(cono), divi, getUsernameM3, getPasswordM3);
+	    mne = new MNEHelper(appServer, appPort, mneLogOnUrl);
 
 	    if (!mne.logInToM3(Integer.valueOf(cono), divi, getUsernameM3, getPasswordM3)) {
 		System.out.println(" Can not login to M3 system");
@@ -883,6 +893,8 @@ public class CallMForm {
 
 	} catch (Exception ex) {
 	    Logger.getLogger(CallMForm.class.getName()).log(Level.SEVERE, null, ex);
+	} finally {
+		logOutFromM3Quietly(mne);
 	}
 
 	return null;
@@ -893,6 +905,7 @@ public class CallMForm {
 	    String ordertype, String delidate, String round, String pricelist, String status, String discountmodel,
 	    String updatestatus, String pono, String carplate, String remark, String userid) {
 
+	MNEHelper mne = null;
 	try {
 
 	    JSONObject mJsonObj = new JSONObject();
@@ -900,8 +913,7 @@ public class CallMForm {
 	    String getUsernameM3 = getUsernamePasswordM3[0].trim();
 	    String getPasswordM3 = getUsernamePasswordM3[1].trim();
 
-	    MNEHelper mne = new MNEHelper(appServer, appPort, mneLogOnUrl);
-	    mne.logInToM3(Integer.valueOf(cono), divi, getUsernameM3, getPasswordM3);
+	    mne = new MNEHelper(appServer, appPort, mneLogOnUrl);
 
 	    if (!mne.logInToM3(Integer.valueOf(cono), divi, getUsernameM3, getPasswordM3)) {
 		System.out.println(" Can not login to M3 system");
@@ -1349,6 +1361,8 @@ public class CallMForm {
 
 	Exception ex) {
 	    Logger.getLogger(CallMForm.class.getName()).log(Level.SEVERE, null, ex);
+	} finally {
+		logOutFromM3Quietly(mne);
 	}
 
 	return null;
@@ -1357,6 +1371,7 @@ public class CallMForm {
 
     public static String callOIS300UpdateText(String cono, String divi, String orderno, String whs, String texttype) {
 
+	MNEHelper mne = null;
 	try {
 
 	    JSONObject mJsonObj = new JSONObject();
@@ -1367,8 +1382,7 @@ public class CallMForm {
 //	    getUsernameM3 = "MVXSECOFR";
 //	    getPasswordM3 = "lawson@90";
 
-	    MNEHelper mne = new MNEHelper(appServer, appPort, mneLogOnUrl);
-	    mne.logInToM3(Integer.valueOf(cono), divi, getUsernameM3, getPasswordM3);
+	    mne = new MNEHelper(appServer, appPort, mneLogOnUrl);
 
 	    if (!mne.logInToM3(Integer.valueOf(cono), divi, getUsernameM3, getPasswordM3)) {
 		System.out.println(" Can not login to M3 system");
@@ -1451,6 +1465,8 @@ public class CallMForm {
 
 	} catch (Exception ex) {
 	    Logger.getLogger(CallMForm.class.getName()).log(Level.SEVERE, null, ex);
+	} finally {
+		logOutFromM3Quietly(mne);
 	}
 
 	return null;
@@ -1460,6 +1476,7 @@ public class CallMForm {
     public static String callOIS300ChangeCO(String cono, String divi, String orderno, String whs, String delidate,
 	    String userid) {
 
+	MNEHelper mne = null;
 	try {
 
 	    JSONObject mJsonObj = new JSONObject();
@@ -1467,8 +1484,7 @@ public class CallMForm {
 	    String getUsernameM3 = getUsernamePasswordM3[0].trim();
 	    String getPasswordM3 = getUsernamePasswordM3[1].trim();
 
-	    MNEHelper mne = new MNEHelper(appServer, appPort, mneLogOnUrl);
-	    mne.logInToM3(Integer.valueOf(cono), divi, getUsernameM3, getPasswordM3);
+	    mne = new MNEHelper(appServer, appPort, mneLogOnUrl);
 
 	    if (!mne.logInToM3(Integer.valueOf(cono), divi, getUsernameM3, getPasswordM3)) {
 		System.out.println(" Can not login to M3 system");
@@ -1622,6 +1638,8 @@ public class CallMForm {
 
 	} catch (Exception ex) {
 	    Logger.getLogger(CallMForm.class.getName()).log(Level.SEVERE, null, ex);
+	} finally {
+		logOutFromM3Quietly(mne);
 	}
 
 	return null;
@@ -1630,6 +1648,7 @@ public class CallMForm {
 
     public static String callOIS300CloseCO(String cono, String divi, String orderno, String whs, String userid) {
 
+	MNEHelper mne = null;
 	try {
 
 	    JSONObject mJsonObj = new JSONObject();
@@ -1637,8 +1656,7 @@ public class CallMForm {
 	    String getUsernameM3 = getUsernamePasswordM3[0].trim();
 	    String getPasswordM3 = getUsernamePasswordM3[1].trim();
 
-	    MNEHelper mne = new MNEHelper(appServer, appPort, mneLogOnUrl);
-	    mne.logInToM3(Integer.valueOf(cono), divi, getUsernameM3, getPasswordM3);
+	    mne = new MNEHelper(appServer, appPort, mneLogOnUrl);
 
 	    if (!mne.logInToM3(Integer.valueOf(cono), divi, getUsernameM3, getPasswordM3)) {
 		System.out.println(" Can not login to M3 system");
@@ -1709,6 +1727,8 @@ public class CallMForm {
 
 	} catch (Exception ex) {
 	    Logger.getLogger(CallMForm.class.getName()).log(Level.SEVERE, null, ex);
+	} finally {
+		logOutFromM3Quietly(mne);
 	}
 
 	return null;
@@ -1718,12 +1738,13 @@ public class CallMForm {
     public static String callPPS200ChangePO(String cono, String divi, String pono, String orderdate, String delidate,
 	    String payment) {
 
+	MNEHelper mne = null;
 	try {
 
 	    String GetMsg = null;
 	    JSONObject mJsonObj = new JSONObject();
 
-	    MNEHelper mne = new MNEHelper(appServer, appPort, mneLogOnUrl);
+	    mne = new MNEHelper(appServer, appPort, mneLogOnUrl);
 	    GetMsg = mne.getMsg();
 	    System.out.println("Alam : " + GetMsg);
 	    if (GetMsg != null) {
@@ -1738,7 +1759,6 @@ public class CallMForm {
 
 	    getUsernameM3 = "MVXSECOFR";
 	    getPasswordM3 = "lawson@90";
-	    mne.logInToM3(Integer.valueOf(cono), divi, getUsernameM3, getPasswordM3);
 
 	    if (!mne.logInToM3(Integer.valueOf(cono), divi, getUsernameM3, getPasswordM3)) {
 		System.out.println(" Can not login to M3 system");
@@ -1813,6 +1833,8 @@ public class CallMForm {
 	} catch (Exception ex) {
 	    Logger.getLogger(CallMForm.class.getName()).log(Level.SEVERE, null, ex);
 
+	} finally {
+		logOutFromM3Quietly(mne);
 	}
 
 	return null;
@@ -1821,12 +1843,13 @@ public class CallMForm {
 
     public static String callPPS250(String cono, String divi, String pono, String line, String date) {
 
+	MNEHelper mne = null;
 	try {
 
 	    String GetMsg = null;
 	    JSONObject mJsonObj = new JSONObject();
 
-	    MNEHelper mne = new MNEHelper(appServer, appPort, mneLogOnUrl);
+	    mne = new MNEHelper(appServer, appPort, mneLogOnUrl);
 	    GetMsg = mne.getMsg();
 	    System.out.println("Alam : " + GetMsg);
 	    if (GetMsg != null) {
@@ -1841,7 +1864,6 @@ public class CallMForm {
 
 	    getUsernameM3 = "MVXSECOFR";
 	    getPasswordM3 = "lawson@90";
-	    mne.logInToM3(Integer.valueOf(cono), divi, getUsernameM3, getPasswordM3);
 
 	    if (!mne.logInToM3(Integer.valueOf(cono), divi, getUsernameM3, getPasswordM3)) {
 		System.out.println(" Can not login to M3 system");
@@ -1915,6 +1937,8 @@ public class CallMForm {
 	} catch (Exception ex) {
 	    Logger.getLogger(CallMForm.class.getName()).log(Level.SEVERE, null, ex);
 
+	} finally {
+		logOutFromM3Quietly(mne);
 	}
 
 	return null;
@@ -1923,12 +1947,13 @@ public class CallMForm {
 
     public static String callPPS350(String cono, String divi, String pono) {
 
+	MNEHelper mne = null;
 	try {
 
 	    String GetMsg = null;
 	    JSONObject mJsonObj = new JSONObject();
 
-	    MNEHelper mne = new MNEHelper(appServer, appPort, mneLogOnUrl);
+	    mne = new MNEHelper(appServer, appPort, mneLogOnUrl);
 	    GetMsg = mne.getMsg();
 	    System.out.println("Alam : " + GetMsg);
 	    if (GetMsg != null) {
@@ -1941,7 +1966,6 @@ public class CallMForm {
 	    String getUsernameM3 = getUsernamePasswordM3[0].trim();
 	    String getPasswordM3 = getUsernamePasswordM3[1].trim();
 
-	    mne.logInToM3(Integer.valueOf(cono), divi, getUsernameM3, getPasswordM3);
 
 	    if (!mne.logInToM3(Integer.valueOf(cono), divi, getUsernameM3, getPasswordM3)) {
 		System.out.println(" Can not login to M3 system");
@@ -2009,10 +2033,28 @@ public class CallMForm {
 	} catch (Exception ex) {
 	    Logger.getLogger(CallMForm.class.getName()).log(Level.SEVERE, null, ex);
 
+	} finally {
+		logOutFromM3Quietly(mne);
 	}
 
 	return null;
 
     }
 
+	/**
+	 * Log out of the M3 MForms session. Call from a finally block so every path
+	 * (success, early return, exception) releases the M3Interactive session/job;
+	 * closeProgram() alone only closes the program panel, not the session.
+	 */
+	private static void logOutFromM3Quietly(MNEHelper mne) {
+		if (mne == null) {
+			return;
+		}
+		try {
+			mne.logOutFromM3();
+		} catch (Exception e) {
+			java.util.logging.Logger.getLogger(CallMForm.class.getName()).log(java.util.logging.Level.WARNING,
+					"logOutFromM3 failed", e);
+		}
+	}
 }
